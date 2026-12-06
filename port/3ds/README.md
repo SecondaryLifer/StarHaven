@@ -6,7 +6,8 @@ nothing is emulated except the N64 RSP/RDP work, which is translated on the fly.
 
 Status: the whole game plays (v1.0.12), with 60 fps in-between frames, fast-forward, a touch
 bottom screen and a randomizer. Runs on **New 3DS / New 2DS XL** (124 MB New-3DS mode); the
-original 3DS and 2DS start the CIA in their 80 MB mode (96 MB crashes HOME Menu) at about
+original 3DS and 2DS start the CIA in the 64 MB mode of retail games (80 MB crashed HOME Menu on
+some consoles, 96 MB at launch) at about
 30 fps, with the audio mixer on the second core, frame skip when behind, and no reverb, 3D or
 NPC/enemy shadows.
 Release packages hold both the PAL and the US build and pick one from the player's ROM.

@@ -155,7 +155,11 @@ int pm3ds_audio_init(void) {
 #else
         pm3ds_au_hwvoices = !n3ds && !s_use_csnd;
 #endif
-        if (pm3ds_au_hwvoices) pm3ds_hwv_init();
+        if (pm3ds_au_hwvoices) {
+            extern void pm3ds_audio_engine_hook_apt(void);
+            pm3ds_hwv_init();
+            pm3ds_audio_engine_hook_apt();   /* the engine rests while the HOME Menu is open */
+        }
     }
     if (n3ds) {
         s_audio_thread = threadCreate(audio_thread_entry, NULL, 0x10000, 0x18, 2, false);

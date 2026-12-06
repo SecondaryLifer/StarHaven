@@ -286,10 +286,29 @@ static void render_audio_frame(void) {
 /* Old 3DS: the DSP plays the voices (audio_hwvoice.c), so nothing pulls
  * mixed audio; run an engine frame (AUDIO_SAMPLES) whenever the clock says
  * one is due. Called every ~2 ms from the audio thread. */
+/* HOME Menu and sleep: NDSP has stopped the DSP, so engine frames would only key
+ * notes nobody hears, and the engine thread would take CPU time from the HOME Menu */
+static volatile bool sAptAway;
+static aptHookCookie sAptCookie;
+
+static void engine_apt_hook(APT_HookType hook, void* param) {
+    (void)param;
+    if (hook == APTHOOK_ONSUSPEND || hook == APTHOOK_ONSLEEP) {
+        sAptAway = true;
+    } else if (hook == APTHOOK_ONRESTORE || hook == APTHOOK_ONWAKEUP) {
+        sAptAway = false;
+    }
+}
+
+/* audio_dsp.c, on the main thread (aptHook's list isn't locked) */
+void pm3ds_audio_engine_hook_apt(void) {
+    aptHook(&sAptCookie, engine_apt_hook, nullptr);
+}
+
 void pm3ds_audio_engine_tick_hw(void) {
     extern u32 pm3ds_hwv_clock;
     static u64 t0, done;
-    if (!sEngineReady || nuAuTaskStop != NU_AU_TASK_RUN) {
+    if (!sEngineReady || nuAuTaskStop != NU_AU_TASK_RUN || sAptAway) {
         return;
     }
     u64 now = svcGetSystemTick();

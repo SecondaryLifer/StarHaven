@@ -32,7 +32,7 @@ AccessControlInfo:
   MemoryMapping:
    - 1f000000-1f5fffff:r # VRAM
   MemoryType                    : Application
-  SystemMode                    : 80MB    # Old 3DS: 80 MB (the game needs ~70 MB); 96 MB crashes HOME Menu
+  SystemMode                    : 64MB    # Old 3DS: 64 MB like retail games: 80 MB left the HOME Menu 28 MB and it crashed the console on some (Old 2DS, Discord); 96 MB crashed it at launch
   SystemModeExt                 : 124MB
   CpuSpeed                      : 804MHz
   EnableL2Cache                 : true
