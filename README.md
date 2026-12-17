@@ -20,7 +20,7 @@ on the 3DS; nothing is emulated.
 **Star Haven contains no game data.** You need your own Paper Mario ROM (EU, US, or the
 iQue Player's Chinese release).
 
-**Join the Star Haven 3DS Discord: [discord.gg/zHq9tH49Z](https://discord.gg/zHq9tH49Z)** for help,
+**Join the Star Haven 3DS Discord: [discord.gg/TN5K4PmHCT](https://discord.gg/TN5K4PmHCT)** for help,
 news about new versions and to report bugs. Bug reports here on GitHub are welcome too.
 
 ## Install
