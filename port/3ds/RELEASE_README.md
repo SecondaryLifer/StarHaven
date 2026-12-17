@@ -259,7 +259,7 @@ explains how to make one from `.msg` files with `tools/make_langpack.py`.
 
 ## Help and bug reports
 
-Join the Star Haven 3DS Discord: https://discord.gg/zHq9tH49Z
+Join the Star Haven 3DS Discord: https://discord.gg/TN5K4PmHCT
 Ask for help there, hear about new versions first, or report a bug. Bug reports on GitHub
 (https://github.com/SecondaryLifer/StarHaven/issues) are welcome too. A photo of the crash
 screen and your `log.txt` help a lot. The crash screen also shows a QR code on the bottom screen:
